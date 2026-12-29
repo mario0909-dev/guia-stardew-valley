@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Granja rentable</title>
-<meta name="description" content="Guía interactiva de Stardew Valley y Stardew Valley Expanded: qué plantar cada día, cuándo cosechar y cómo ganar más en cada estación y cada año.">
+<meta name="description" content="Guía interactiva de Stardew Valley y Stardew Valley Expanded: qué plantar cada día, cuándo cosechar, qué falta para el Centro Cívico y cómo ganar más en cada estación y cada año.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23e2466d' d='M3 5h10v4h-1v2h-2v2H6v-2H4V9H3z'/><path fill='%233f9b4b' d='M4 3h3V1h2v2h3v2H4z'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,21 +14,22 @@
 <body>
 <header class="band hero">
   <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="985" cy="92" r="46" fill="var(--sun)"/>
+    <g id="sun"><circle r="66" fill="var(--sun)" opacity=".35"/><circle r="44" fill="var(--sun)"/></g>
+    <g class="cloud c1"><path fill="#fff" d="M0 40h12V28h18V16h48v12h24v-8h30v12h18v8z"/></g>
+    <g class="cloud c2"><path fill="#fff" d="M0 32h16V18h30V8h36v10h28v14z"/></g>
+    <g class="cloud c3"><path fill="#fff" d="M0 40h12V28h18V16h48v12h24v-8h30v12h18v8z"/></g>
     <path fill="var(--far)" d="M0 250C140 170 260 190 380 230S640 130 800 200s260-20 400 20v200H0z"/>
     <path fill="var(--mid)" d="M0 310c200-70 380-40 560-20s420-70 640-10v140H0z"/>
-    <g transform="translate(900 196)">
-      <path fill="var(--shade)" d="M-14 104h190l30 12H0z"/>
-      <path fill="#a8442f" d="M0 40h150v66H0z"/><path fill="#7f2f22" d="M104 40h46v66h-46z"/>
-      <path fill="#5b3a2e" d="M-12 44 40-2h74l50 46z"/><path fill="var(--roof)" d="M-12 44 40-2h74l10 9H46L0 44z"/>
-      <path fill="#f1e2c4" d="M36 60h36v46H36z"/><path fill="#7f2f22" d="M40 64h28v42H40z"/>
-      <path fill="#ffd877" d="M118 60h18v18h-18z"/>
-    </g>
+    <g id="woods"></g>
+    <g class="smoke"><rect x="1010" y="180" width="12" height="12"/><rect x="1010" y="180" width="12" height="12"/><rect x="1010" y="180" width="12" height="12"/></g>
+    <use id="home" x="900" y="168" width="170" height="170"/>
+    <use class="hen" href="#i-chick" x="0" y="312" width="38" height="38"/>
     <path fill="var(--near)" d="M0 356c260-50 520-20 760-14s320-16 440-6v84H0z"/>
     <g id="rows"></g>
   </svg>
+  <div id="air" aria-hidden="true"></div>
   <div class="in">
-    <p class="brand">Granja rentable <span>Stardew Valley 1.6 y Expanded 1.15</span></p>
+    <p class="brand"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><use href="#i-745"/></svg>Granja rentable <span>Stardew Valley 1.6 y Expanded 1.15</span></p>
     <h1 id="title">Qué plantar hoy</h1>
     <div class="tabs" id="seasons" role="group" aria-label="Estación"></div>
     <div class="dayrow">
@@ -39,15 +40,13 @@
   </div>
 </header>
 
-<nav class="scroll" aria-label="Secciones">
-  <a href="#calculadora">Calculadora</a><a href="#calendario">Calendario</a><a href="#plan">Plan de la estación</a><a href="#anual">Plan por años</a><a href="#maquinas">Vino y máquinas</a><a href="#arboles">Árboles y animales</a><a href="#expanded">Expanded</a><a href="#fuentes">Cómo se calcula</a>
-</nav>
+<nav class="scroll" aria-label="Secciones"><a href="#calculadora"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-calc"/></svg>Calculadora</a><a href="#calendario"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-cal"/></svg>Calendario</a><a href="#plan"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-scroll"/></svg>Estación</a><a href="#centro"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-spirit"/></svg>Centro Cívico</a><a href="#anual"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i--1"/></svg>Años</a><a href="#maquinas"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-keg"/></svg>Máquinas</a><a href="#arboles"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-tree"/></svg>Árboles y animales</a><a href="#expanded"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-Stalk_Seed"/></svg>Expanded</a><a href="#fuentes"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-search"/></svg>Cálculos</a></nav>
 
 <main>
 <section class="band" id="calculadora">
   <div class="in calc">
-    <form id="opts" onsubmit="return false">
-      <h2>Tu granja</h2>
+    <form id="opts" class="frame" onsubmit="return false">
+      <h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-house"/></svg>Tu granja</h2>
       <label class="check"><input type="checkbox" id="sve"> Juego con Stardew Valley Expanded</label>
       <label for="stage">Semillas que puedes conseguir</label>
       <select id="stage"><option value="1">Solo Pierre y festivales</option><option value="2">También desierto y año 2</option><option value="3">Todas, también las raras</option></select>
@@ -63,12 +62,13 @@
         <div><label for="tiles">Casillas</label><input type="number" id="tiles" min="1" max="5000" inputmode="numeric"></div>
         <div><label for="budget">Dinero para semillas (g)</label><input type="number" id="budget" min="0" max="99999999" placeholder="Sin límite" inputmode="numeric"></div>
       </div>
-      <button type="button" id="share">Copiar enlace con mi granja</button>
+      <button type="button" id="share"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace con mi granja</button>
     </form>
     <div class="results">
       <div id="best" aria-live="polite"></div>
-      <div class="rankhead"><h2>Clasificación</h2><label for="q" class="sr">Buscar cultivo</label><input type="search" id="q" placeholder="Buscar, en español o inglés"></div>
+      <div class="rankhead"><h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-486"/></svg>Clasificación</h2><label for="q" class="sr">Buscar cultivo</label><input type="search" id="q" placeholder="Buscar, en español o inglés"></div>
       <div id="rank"></div>
+      <p id="none" hidden>Ningún cultivo coincide con la búsqueda o da tiempo a cosecharlo.</p>
       <button type="button" id="more"></button>
     </div>
   </div>
@@ -76,19 +76,35 @@
 
 <section class="band tint" id="calendario">
   <div class="in">
-    <h2 id="calTitle">Calendario de siembra</h2>
+    <h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-cal"/></svg><span id="calTitle">Calendario de siembra</span></h2>
     <p id="calIntro"></p>
-    <div class="key"><span><i class="k-sow"></i>Se puede sembrar</span><span><i class="k-last"></i>Último día</span><span><i class="k-harv"></i>Cosecha si siembras el día elegido</span></div>
-    <div class="scroll"><table class="cal" id="cal"></table></div>
+    <div class="key"><span><i class="k-sow"></i>Se puede sembrar</span><span><i class="k-last"></i>Último día</span><span><i class="k-harv"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><use href="#i-745"/></svg></i>Cosecha si siembras el día elegido</span></div>
+    <div class="scroll frame"><table class="cal" id="cal"></table></div>
     <ul class="fest" id="fest"></ul>
   </div>
 </section>
 
-<section class="band" id="plan"><div class="in"><h2 id="planTitle"></h2><p class="lead" id="planLead"></p><ol class="steps" id="steps"></ol></div></section>
+<section class="band" id="plan"><div class="in"><h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-scroll"/></svg><span id="planTitle"></span></h2><p class="lead" id="planLead"></p><ol class="steps" id="steps"></ol></div></section>
+
+<section class="band wood" id="centro">
+  <div class="in">
+    <h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-spirit"/></svg>Centro Cívico</h2>
+    <p>Pulsa cada objeto cuando lo entregues. Se guarda en este navegador, y cada versión de los lotes lleva su propia cuenta.</p>
+    <div class="cctop">
+      <div class="ccmode"><label for="ccmode">Lotes de tu partida</label><select id="ccmode"><option value="base">Juego base</option><option value="sve">Expanded</option><option value="hard">Expanded, modo difícil</option></select></div>
+      <div class="ccbar"><p id="ccText" aria-live="polite"></p><div class="meter"><i id="ccFill"></i><span class="walker"><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-spirit"/></svg></span></div></div>
+    </div>
+    <div class="frame now"><h3 id="nowTitle"></h3><p id="nowText"></p><div id="now" class="chips"></div></div>
+    <div class="rooms" id="rooms" role="group" aria-label="Salas"></div>
+    <p class="gain" id="gain"></p>
+    <div class="bundles" id="bundles"></div>
+    <p class="ccnote">Son los lotes normales. Si creaste la partida con lotes remezclados, los tuyos serán otros. Expanded solo cambia los lotes al crear una partida nueva.</p>
+  </div>
+</section>
 
 <section class="band deep" id="anual">
   <div class="in">
-    <h2>Cuánto puede dar un año</h2>
+    <h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i--1"/></svg>Cuánto puede dar un año</h2>
     <p id="yearIntro"></p>
     <div id="yearBars"></div>
     <div class="years" id="years"></div>
@@ -97,15 +113,15 @@
 
 <section class="band" id="maquinas">
   <div class="in">
-    <h2>El vino multiplica por tres, pero ocupa el barril una semana</h2>
+    <h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-keg"/></svg>El vino multiplica por tres, pero ocupa el barril una semana</h2>
     <div class="mach">
-      <div><label for="mc">Elige un cultivo</label><select id="mc"></select><div id="mach"></div></div>
+      <div class="frame"><label for="mc">Elige un cultivo</label><select id="mc"></select><div id="mach"></div><p><small>Valor por cada unidad cosechada, con la profesión que has elegido arriba.</small></p></div>
       <ul class="rules">
-        <li><b>Barril.</b> Fruta: precio × 3 en 7 días. Verdura: × 2,25 en 4 días. La calidad de la fruta no influye, así que vende fresca la de iridio y embarrila la normal.</li>
-        <li><b>Conservera.</b> Precio × 2 + 50 en 3 días. Gana al barril con fruta de menos de 50 g y con verdura de menos de 200 g.</li>
-        <li><b>Deshidratador.</b> Cinco frutas iguales por lote, listo en un día. Ideal cuando te sobra fruta y te faltan barriles.</li>
-        <li><b>Barrica.</b> Duplica el valor del vino tras 56 días. Reserva las barricas para el vino más caro que tengas.</li>
-        <li><b>Artesano.</b> Suma un 40 % a todo lo anterior. Es la profesión que más dinero da en el juego.</li>
+        <li><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-keg"/></svg><b>Barril.</b> Fruta: precio × 3 en 7 días. Verdura: × 2,25 en 4 días. La calidad de la fruta no influye, así que vende fresca la de iridio y embarrila la normal.</li>
+        <li><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-jarui"/></svg><b>Conservera.</b> Precio × 2 + 50 en 3 días. Gana al barril con fruta de menos de 50 g y con verdura de menos de 200 g.</li>
+        <li><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-dry"/></svg><b>Deshidratador.</b> Cinco frutas iguales por lote, listo en un día. Ideal cuando te sobra fruta y te faltan barriles.</li>
+        <li><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-cask"/></svg><b>Barrica.</b> Duplica el valor del vino tras 56 días. Reserva las barricas para el vino más caro que tengas.</li>
+        <li><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-348"/></svg><b>Artesano.</b> Suma un 40 % a todo lo anterior. Es la profesión que más dinero da en el juego.</li>
       </ul>
     </div>
   </div>
@@ -113,16 +129,16 @@
 
 <section class="band tint" id="arboles">
   <div class="in duo">
-    <div><h2>Árboles frutales</h2><p>Tardan 28 días en crecer y dan una fruta al día en su estación, o todo el año en invernadero. Plántalos la estación anterior.</p><table class="stack" id="trees"></table></div>
-    <div><h2>Animales</h2><p>Valor del producto ya procesado y vendido, sin contar el pienso. Con Artesano, suma un 40 %.</p><table class="stack" id="animals"></table></div>
+    <div><h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-tree"/></svg>Árboles frutales</h2><p>Tardan 28 días en crecer y dan una fruta al día en su estación, o todo el año en invernadero. Plántalos la estación anterior.</p><table class="stack" id="trees"></table></div>
+    <div><h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-chick"/></svg>Animales</h2><p>Valor del producto ya procesado y vendido, sin contar el pienso. Con Artesano, suma un 40 %.</p><table class="stack" id="animals"></table></div>
   </div>
 </section>
 
-<section class="band" id="expanded"><div class="in"><h2>Lo que Expanded añade a tu cartera</h2><dl class="unl" id="unl"></dl></div></section>
+<section class="band" id="expanded"><div class="in"><h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-Stalk_Seed"/></svg>Lo que Expanded añade a tu cartera</h2><dl class="unl" id="unl"></dl></div></section>
 
 <section class="band tint" id="fuentes">
   <div class="in">
-    <h2>Cómo se calcula</h2>
+    <h2><svg class="ic " viewBox="0 0 14 14" aria-hidden="true"><use href="#i-search"/></svg>Cómo se calcula</h2>
     <ul class="notes">
       <li>El beneficio es por casilla: ingresos menos semillas y abono. Los cultivos de una sola cosecha se replantan mientras dé tiempo.</li>
       <li>«Al día» reparte el beneficio entre los días que quedan. Si un cultivo sigue vivo en la estación siguiente, se cuentan también esos días y cosechas.</li>
@@ -130,14 +146,18 @@
       <li>Al procesar, se supone que tienes máquinas suficientes. La ficha de cada cultivo te dice cuántas harían falta.</li>
       <li>Las semillas raras cuentan como gratis si se encuentran o se intercambian por objetos, salvo la zanahoria dorada, valorada en 750 g.</li>
       <li>Los tiempos y precios de Expanded salen de los archivos de la versión 1.15.11 en el <a href="https://github.com/FlashShifter/StardewValleyExpanded">repositorio oficial del mod</a>. Si tu versión es distinta, o usas mods que cambian precios, puede haber diferencias.</li>
+      <li>Los lotes del Centro Cívico salen de los archivos del juego y del mod. Dónde y cuándo se consigue cada objeto del juego base es un resumen nuestro.</li>
       <li>Los datos del juego base son de la versión 1.6. Los nombres de Expanded están traducidos por nosotros; debajo aparece siempre el nombre en inglés.</li>
     </ul>
-    <p class="legal">Página hecha por fans, sin relación con ConcernedApe ni con FlashShifter. Stardew Valley es de ConcernedApe.</p>
+    <p class="legal">Página hecha por fans, sin relación con ConcernedApe ni con FlashShifter. Los iconos son dibujos propios. Stardew Valley es de ConcernedApe.</p>
   </div>
 </section>
 </main>
 <div id="toast" role="status"></div>
+<script src="icons.js"></script>
 <script src="data.js"></script>
+<script src="bundles.js"></script>
+<script src="items.js"></script>
 <script src="calc.js"></script>
 <script src="guide.js"></script>
 <script src="app.js"></script>
